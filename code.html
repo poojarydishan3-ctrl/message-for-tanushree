@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Accept My Proposal?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: white;
+            color: black;
+            margin: 0;
+            padding: 50px;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #ff0000;
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 15px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #yes {
+            background: #4CAF50;
+            color: white;
+        }
+        #yes:hover {
+            background: #45a049;
+        }
+        #no {
+            background: #f44336;
+            color: white;
+        }
+        #no:hover {
+            background: #da190b;
+        }
+        #thinkOnce {
+            background: #ff9800;
+            color: white;
+        }
+        #thinkOnce:hover {
+            background: #e68900;
+        }
+        #stillNo {
+            background: #f44336;
+            color: white;
+        }
+        #stillNo:hover {
+            background: #da190b;
+        }
+        #thinkAgain {
+            background: #ff9800;
+            color: white;
+        }
+        #thinkAgain:hover {
+            background: #e68900;
+        }
+        #yesLove {
+            background: #4CAF50;
+            color: white;
+        }
+        #yesLove:hover {
+            background: #45a049;
+        }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff0000;
+            animation: fall 3s linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        #followUp {
+            display: none;
+            margin-top: 20px;
+        }
+        #finalFollowUp {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hey Tanushree, I Love You!</h1>
+    <p>Hey Tanushree, I can't hold it in any longer—I love you. You've stolen my heart with your [something you love about them, e.g., "smile" or "kindness"], and I want to spend every day making you happy. Will you accept my proposal to be mine forever? Let's build our future together! ❤️</p>
+    <button id="yes">Yes! 😍</button>
+    <button id="no">No 😢</button>
+
+    <div id="followUp">
+        <p>Take a moment to think about it... maybe give it one more chance? 💭</p>
+        <button id="thinkOnce">Think Once</button>
+        <button id="stillNo">Still No</button>
+    </div>
+
+    <div id="finalFollowUp">
+        <p>You will never get a green forest like me—think once again! 🌿💚</p>
+        <button id="thinkAgain">Think Once Again</button>
+        <button id="yesLove">Yes, I Love You</button>
+    </div>
+
+    <script>
+        // Red heart confetti effect on load
+        for (let i = 0; i < 50; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(heart);
+        }
+
+        // Initial button responses
+        document.getElementById('yes').addEventListener('click', () => {
+            alert('Yay! I knew it! 🎉 Let\'s plan our first date.');
+        });
+
+        document.getElementById('no').addEventListener('click', () => {
+            // Hide original buttons and show first follow-up
+            document.getElementById('yes').style.display = 'none';
+            document.getElementById('no').style.display = 'none';
+            document.getElementById('followUp').style.display = 'block';
+        });
+
+        // First follow-up responses
+        document.getElementById('thinkOnce').addEventListener('click', () => {
+            alert('Thanks for thinking! If you change your mind, I\'m here. 😊');
+        });
+
+        document.getElementById('stillNo').addEventListener('click', () => {
+            // Hide first follow-up and show final follow-up
+            document.getElementById('followUp').style.display = 'none';
+            document.getElementById('finalFollowUp').style.display = 'block';
+        });
+
+        // Final follow-up responses
+        document.getElementById('thinkAgain').addEventListener('click', () => {
+            alert('One more thought... I\'m rooting for us! 🌟');
+        });
+
+        document.getElementById('yesLove').addEventListener('click', () => {
+            alert('I love you too! This is the start of something amazing. 💕');
+        });
+    </script>
+</body>
+</html>
